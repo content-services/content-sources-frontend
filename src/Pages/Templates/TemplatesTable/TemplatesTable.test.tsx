@@ -45,6 +45,7 @@ jest.mock('@redhat-cloud-services/frontend-components/useChrome', () => ({
 
 jest.mock('@unleash/proxy-client-react', () => ({
   useFlag: jest.fn(),
+  useVariant: jest.fn(() => ({})),
 }));
 
 (useChrome as jest.Mock).mockImplementation(() => ({
