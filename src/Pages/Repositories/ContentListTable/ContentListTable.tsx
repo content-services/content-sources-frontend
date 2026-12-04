@@ -118,7 +118,7 @@ const ContentListTable = () => {
   // Selection is handled by DataView selection system, not individual columns
   const columns = [
     { name: 'Name', sortAttribute: 'name' },
-    ...(partnerReposOn ? [{ name: 'Type', sortAttribute: null }] : []), // As of now, type isn't sortable
+    { name: 'Type', sortAttribute: null }, // As of now, type isn't sortable
     { name: 'Architecture', sortAttribute: 'distribution_arch' },
     { name: 'OS', sortAttribute: 'distribution_versions' },
     { name: 'Packages', sortAttribute: 'package_count' },
@@ -480,19 +480,16 @@ const ContentListTable = () => {
                   />
                 ),
               },
-              ...(partnerReposOn
-                ? [
-                    {
-                      cell: (
-                        <RepositoryTypeCell
-                          origin={origin}
-                          partner={partner}
-                          isPartnerAdmin={isPartnerAdmin}
-                        />
-                      ),
-                    },
-                  ]
-                : []),
+              {
+                cell: (
+                  <RepositoryTypeCell
+                    origin={origin}
+                    partner={partner}
+                    partnerReposOn={partnerReposOn}
+                    isPartnerAdmin={isPartnerAdmin}
+                  />
+                ),
+              },
               { cell: getArchName(distribution_arch) },
               {
                 cell: extended_release_version
