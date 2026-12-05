@@ -20,7 +20,11 @@ import { createUseStyles } from 'react-jss';
 import { ContentItem, ContentOrigin } from 'services/Content/ContentApi';
 import { useState } from 'react';
 import { CONTENT_LIST_KEY, useContentListQuery } from 'services/Content/ContentQueries';
-import { ExternalLinkAltIcon, SearchIcon, SyncAltIcon } from '@patternfly/react-icons';
+import {
+  RhMicronsExternalLinkIcon,
+  RhMicronsSearchIcon,
+  RhUiSyncIcon,
+} from '@patternfly/react-icons';
 import EmptyTableState from 'components/EmptyTableState/EmptyTableState';
 import { useHref } from 'react-router-dom';
 import Hide from 'components/Hide/Hide';
@@ -152,7 +156,7 @@ export default function CustomRepositoriesStep() {
           id='refreshContentList'
           ouiaId='refresh_content_list'
           variant='link'
-          icon={isLoading || isFetching ? undefined : <SyncAltIcon />}
+          icon={isLoading || isFetching ? undefined : <RhUiSyncIcon />}
           isLoading={isLoading || isFetching}
           isDisabled={isLoading || isFetching}
           onClick={() => queryClient.invalidateQueries({ queryKey: [CONTENT_LIST_KEY] })}
@@ -183,7 +187,7 @@ export default function CustomRepositoriesStep() {
                     value={searchQuery}
                     onChange={(_event, value) => setSearchQuery(value)}
                     type='search'
-                    customIcon={<SearchIcon />}
+                    customIcon={<RhMicronsSearchIcon />}
                   />
                 </InputGroupItem>
               </InputGroup>
@@ -242,7 +246,7 @@ export default function CustomRepositoriesStep() {
                 component='a'
                 target='_blank'
                 href={pathname + '/' + REPOSITORIES_ROUTE + '/' + ADD_ROUTE}
-                icon={<ExternalLinkAltIcon />}
+                icon={<RhMicronsExternalLinkIcon />}
                 iconPosition='end'
               >
                 Add repositories

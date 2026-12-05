@@ -5,7 +5,7 @@ import {
   Button,
   EmptyStateFooter,
 } from '@patternfly/react-core';
-import { SearchIcon, PlusCircleIcon } from '@patternfly/react-icons/dist/js/icons';
+import { RhUiSearchIcon, RhUiAddCircleFillIcon } from '@patternfly/react-icons';
 import { createUseStyles } from 'react-jss';
 
 const useStyles = createUseStyles({
@@ -39,7 +39,7 @@ const EmptyTableState = ({
   return (
     <EmptyState
       headingLevel='h2'
-      icon={notFiltered ? PlusCircleIcon : SearchIcon}
+      icon={notFiltered ? RhUiAddCircleFillIcon : RhUiSearchIcon}
       titleText={<>{notFiltered ? `No ${itemName}` : `No ${itemName} match the filter criteria`}</>}
       variant={EmptyStateVariant.full}
       className={classes.emptyStateContainer}

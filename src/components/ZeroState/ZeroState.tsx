@@ -13,7 +13,7 @@ import {
   Content,
   Title,
 } from '@patternfly/react-core';
-import { ExternalLinkSquareAltIcon } from '@patternfly/react-icons';
+import { RhMicronsExternalLinkIcon } from '@patternfly/react-icons';
 import AsyncComponent from '@redhat-cloud-services/frontend-components/AsyncComponent';
 import ErrorState from '@redhat-cloud-services/frontend-components/ErrorState';
 import { createUseStyles } from 'react-jss';
@@ -117,7 +117,7 @@ export const ZeroState = () => {
                                 href={CONTENT_DOCS_URL}
                                 target='_blank'
                                 rel='noopener noreferrer'
-                                icon={<ExternalLinkSquareAltIcon />}
+                                icon={<RhMicronsExternalLinkIcon />}
                                 iconPosition='end'
                               >
                                 Learn more about managing system content and patch updates
@@ -173,7 +173,7 @@ export const ZeroState = () => {
                                 href={REPOSITORIES_DOCS_URL}
                                 target='_blank'
                                 rel='noopener noreferrer'
-                                icon={<ExternalLinkSquareAltIcon />}
+                                icon={<RhMicronsExternalLinkIcon />}
                                 iconPosition='end'
                               >
                                 Learn more about repositories

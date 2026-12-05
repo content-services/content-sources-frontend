@@ -7,7 +7,7 @@ import {
   Button,
   EmptyStateVariant,
 } from '@patternfly/react-core';
-import { CubesIcon, RepositoryIcon } from '@patternfly/react-icons';
+import { RhUiModuleIcon, RhUiFoldersIcon } from '@patternfly/react-icons';
 import { OUIAProps } from '@patternfly/react-core/helpers';
 import React from 'react';
 
@@ -36,7 +36,7 @@ const EmptyTableDataView = ({
       <Tr key='empty' ouiaId={`${ouiaId}-tr-empty`}>
         <Td colSpan={colSpan}>
           <EmptyState
-            icon={isFiltered ? CubesIcon : RepositoryIcon}
+            icon={isFiltered ? RhUiModuleIcon : RhUiFoldersIcon}
             titleText={isFiltered ? `No ${itemName} match the filter criteria` : `No ${itemName}`}
             variant={EmptyStateVariant.full}
             headingLevel='h4'

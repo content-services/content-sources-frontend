@@ -26,7 +26,7 @@ import {
   TextInput,
 } from '@patternfly/react-core';
 
-import { OutlinedQuestionCircleIcon } from '@patternfly/react-icons';
+import { RhUiQuestionMarkCircleIcon } from '@patternfly/react-icons';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { createUseStyles } from 'react-jss';
 import Hide from 'components/Hide/Hide';
@@ -391,7 +391,7 @@ const AddContent = ({ isEdit = false }: Props) => {
               </div>
             }
           >
-            <Button icon={<OutlinedQuestionCircleIcon />} variant='plain' aria-label='Help' />
+            <Button icon={<RhUiQuestionMarkCircleIcon />} variant='plain' aria-label='Help' />
           </Popover>
         }
       />
@@ -531,7 +531,7 @@ const AddContent = ({ isEdit = false }: Props) => {
                 >
                   <Button
                     hasNoPadding
-                    icon={<OutlinedQuestionCircleIcon />}
+                    icon={<RhUiQuestionMarkCircleIcon />}
                     variant='plain'
                     aria-label='Help'
                   />
@@ -593,7 +593,7 @@ const AddContent = ({ isEdit = false }: Props) => {
                 >
                   <Button
                     hasNoPadding
-                    icon={<OutlinedQuestionCircleIcon />}
+                    icon={<RhUiQuestionMarkCircleIcon />}
                     variant='plain'
                     aria-label='Help'
                   />
@@ -682,7 +682,7 @@ const AddContent = ({ isEdit = false }: Props) => {
                 >
                   <Button
                     hasNoPadding
-                    icon={<OutlinedQuestionCircleIcon />}
+                    icon={<RhUiQuestionMarkCircleIcon />}
                     variant='plain'
                     aria-label='Help'
                   />
@@ -710,7 +710,7 @@ const AddContent = ({ isEdit = false }: Props) => {
                 <Popover showClose={false} bodyContent='Optional: Add GPG Key file or URL'>
                   <Button
                     hasNoPadding
-                    icon={<OutlinedQuestionCircleIcon />}
+                    icon={<RhUiQuestionMarkCircleIcon />}
                     variant='plain'
                     aria-label='Help'
                   />

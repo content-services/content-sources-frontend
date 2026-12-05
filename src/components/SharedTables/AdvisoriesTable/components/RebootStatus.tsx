@@ -1,5 +1,5 @@
 import { Flex, FlexItem } from '@patternfly/react-core';
-import { OnIcon } from '@patternfly/react-icons';
+import { RhUiPowerIcon } from '@patternfly/react-icons';
 import {
   t_global_color_status_danger_100,
   t_global_icon_color_regular,
@@ -18,7 +18,7 @@ export default function RebootStatus({ rebootSuggested }: Props) {
   return (
     <Flex gap={{ default: 'gapSm' }} role='group' aria-label='Reboot status'>
       <FlexItem>
-        <OnIcon style={{ color }} />
+        <RhUiPowerIcon style={{ color }} />
       </FlexItem>
       <FlexItem>
         System reboot{' '}

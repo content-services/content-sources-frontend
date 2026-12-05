@@ -20,7 +20,7 @@ import {
 import { createUseStyles } from 'react-jss';
 import { createUpload, uploadChunk } from 'services/Content/ContentApi';
 import Loader from 'components/Loader';
-import { DownloadIcon, FileIcon, UploadIcon } from '@patternfly/react-icons';
+import { RhUiDownloadIcon, RhUiDocumentIcon, RhUiUploadIcon } from '@patternfly/react-icons';
 import useDebounce from 'Hooks/useDebounce';
 import { useParams } from 'react-router-dom';
 import { useFetchContent, useGetSnapshotList } from 'services/Content/ContentQueries';
@@ -425,7 +425,7 @@ export default function FileUploader({ setFileUUIDs, isLoading, setChildLoading 
         };
       default:
         return {
-          titleIcon: <UploadIcon />,
+          titleIcon: <RhUiUploadIcon />,
           titleText: 'Drag and drop files here or click "Upload" to get started',
           infoText: 'Accepted file types: .rpm',
         };
@@ -484,14 +484,14 @@ export default function FileUploader({ setFileUUIDs, isLoading, setChildLoading 
                         key={file.name}
                         content='An identical file was previously uploaded, data has been reused.'
                       >
-                        <DownloadIcon tabIndex={-1} className={classes.pointer} />
+                        <RhUiDownloadIcon tabIndex={-1} className={classes.pointer} />
                       </Tooltip>
                     ) : (
                       <Tooltip
                         key={file.name}
                         content="This file will be uploaded in chunks and added to your repository when you click 'Confirm changes' below."
                       >
-                        <FileIcon tabIndex={-1} className={classes.pointer} />
+                        <RhUiDocumentIcon tabIndex={-1} className={classes.pointer} />
                       </Tooltip>
                     )
                   }

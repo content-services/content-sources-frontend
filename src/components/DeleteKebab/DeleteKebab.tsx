@@ -3,7 +3,7 @@ import { useState } from 'react';
 import ConditionalTooltip from '../ConditionalTooltip/ConditionalTooltip';
 import { useNavigate } from 'react-router-dom';
 import { DELETE_ROUTE } from 'Routes/constants';
-import { EllipsisVIcon } from '@patternfly/react-icons';
+import { RhUiEllipsisVerticalIcon } from '@patternfly/react-icons';
 
 interface Props {
   atLeastOneRepoChecked: boolean;
@@ -38,7 +38,7 @@ const DeleteKebab = ({ atLeastOneRepoChecked, isDisabled, text }: Props) => {
           id='delete-kebab'
           onClick={() => setIsOpen((prev) => !prev)}
           isDisabled={isDisabled}
-          icon={<EllipsisVIcon />}
+          icon={<RhUiEllipsisVerticalIcon />}
           variant='plain'
           aria-label='plain kebab'
         />

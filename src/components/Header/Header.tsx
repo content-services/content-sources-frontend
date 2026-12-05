@@ -1,5 +1,5 @@
 import { Button, Content, Flex } from '@patternfly/react-core';
-import { HelpIcon } from '@patternfly/react-icons';
+import { RhUiQuestionMarkCircleFillIcon } from '@patternfly/react-icons';
 import {
   OpenSourceBadge,
   PageHeader as _PageHeader,
@@ -42,7 +42,7 @@ export default function Header({
               {aboutData ? (
                 <HelpPopover {...aboutData}>
                   <Button
-                    icon={<HelpIcon />}
+                    icon={<RhUiQuestionMarkCircleFillIcon />}
                     variant='plain'
                     aria-label={String(aboutData.headerContent)}
                     className={spacing.mlSm}

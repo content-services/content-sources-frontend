@@ -19,7 +19,7 @@ import useDebounce from 'Hooks/useDebounce';
 import { useAdminFeatureListQuery, useFetchAdminFeatureQuery } from 'services/Admin/AdminQueries';
 import type { AdminFeature } from 'services/Admin/AdminApi';
 import { createUseStyles } from 'react-jss';
-import { CopyIcon } from '@patternfly/react-icons';
+import { RhUiCopyIcon } from '@patternfly/react-icons';
 import JsonView from 'react18-json-view';
 import { useNavigateTo } from 'Hooks/navigation/useNavigateTo';
 
@@ -274,7 +274,7 @@ const AdminFeaturesTable = () => {
               <Button
                 className={classes.copyButton}
                 isDisabled={!checkedFeatures.size}
-                icon={<CopyIcon />}
+                icon={<RhUiCopyIcon />}
                 iconPosition='right'
                 isInline
                 variant='secondary'

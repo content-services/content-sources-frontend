@@ -1,4 +1,4 @@
-import { LongArrowAltDownIcon, LongArrowAltUpIcon } from '@patternfly/react-icons';
+import { RhUiLongArrowDownIcon, RhUiLongArrowUpIcon } from '@patternfly/react-icons';
 import { Flex, FlexItem } from '@patternfly/react-core';
 import {
   t_global_color_status_danger_default,
@@ -19,7 +19,7 @@ const ChangedArrows = ({ addedCount, removedCount }: Props) => (
       style={{ color: t_global_color_status_success_default.var }}
     >
       <FlexItem>
-        <LongArrowAltUpIcon />
+        <RhUiLongArrowUpIcon />
       </FlexItem>
       <FlexItem>{addedCount}</FlexItem>
     </Flex>
@@ -29,7 +29,7 @@ const ChangedArrows = ({ addedCount, removedCount }: Props) => (
       style={{ color: t_global_color_status_danger_default.var }}
     >
       <FlexItem>
-        <LongArrowAltDownIcon />
+        <RhUiLongArrowDownIcon />
       </FlexItem>
       <FlexItem>{removedCount}</FlexItem>
     </Flex>

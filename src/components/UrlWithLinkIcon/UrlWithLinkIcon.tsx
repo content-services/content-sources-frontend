@@ -1,4 +1,4 @@
-import { ExternalLinkAltIcon } from '@patternfly/react-icons';
+import { RhMicronsExternalLinkIcon } from '@patternfly/react-icons';
 import { createUseStyles } from 'react-jss';
 
 const useStyles = createUseStyles({
@@ -21,7 +21,7 @@ const UrlWithExternalIcon = ({ href, customText }: Props) => {
   const classes = useStyles();
   return (
     <a href={href} className={classes.link} rel='noreferrer' target='_blank'>
-      {customText ? customText : href} <ExternalLinkAltIcon className={classes.icon} />
+      {customText ? customText : href} <RhMicronsExternalLinkIcon className={classes.icon} />
     </a>
   );
 };

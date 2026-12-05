@@ -26,7 +26,7 @@ import { InnerScrollContainer } from '@patternfly/react-table';
 import { useEffect, useMemo, useState } from 'react';
 import { createUseStyles } from 'react-jss';
 import Hide from 'components/Hide/Hide';
-import { FilterIcon, SearchIcon, SyncAltIcon } from '@patternfly/react-icons';
+import { RhUiFilterIcon, RhMicronsSearchIcon, RhUiSyncIcon } from '@patternfly/react-icons';
 import useDebounce from 'Hooks/useDebounce';
 import { useNavigate, useParams } from 'react-router-dom';
 import useRootPath from 'Hooks/useRootPath';
@@ -282,7 +282,7 @@ export default function AddSystemModal() {
             id='search'
             type='search'
             className={classes.fullWidth}
-            customIcon={<SearchIcon />}
+            customIcon={<RhMicronsSearchIcon />}
             ouiaId='filter_search'
             placeholder='Filter by name'
             value={searchQuery}
@@ -320,7 +320,7 @@ export default function AddSystemModal() {
               ouiaId='refresh_systems_list'
               variant='link'
               className={classes.refreshSystemsList}
-              icon={isFetching ? <Spinner isInline /> : <SyncAltIcon />}
+              icon={isFetching ? <Spinner isInline /> : <RhUiSyncIcon />}
               isDisabled={isLoading || isFetching}
               onClick={() => queryClient.invalidateQueries({ queryKey: [GET_SYSTEMS_KEY] })}
             >
@@ -342,7 +342,7 @@ export default function AddSystemModal() {
                   }}
                   toggle={(toggleRef) => (
                     <MenuToggle
-                      icon={<FilterIcon />}
+                      icon={<RhUiFilterIcon />}
                       ref={toggleRef}
                       className={classes.fullWidth}
                       aria-label='filterSelectionDropdown'
