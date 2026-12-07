@@ -24,8 +24,8 @@ const serviceUnavailableAlert: AlertConfig = {
   title: serviceUnavailableTitle,
   getVariantContent: ({ value }) => {
     const payload = parseAlertPayload(value);
-    const title = typeof payload?.title === 'string' && payload.title;
-    const body = typeof payload?.body === 'string' && payload.body;
+    const title = typeof payload?.title === 'string' && payload.title.trim();
+    const body = typeof payload?.body === 'string' && payload.body.trim();
 
     return {
       title: title || serviceUnavailableTitle,
@@ -45,6 +45,7 @@ const infoAlert: AlertConfig = {
   component: 'h2',
   variant: 'info',
   isInline: true,
+  dismissLabel: 'Dismiss informational alert',
   getVariantContent: ({ type, value }) => {
     if (type !== 'json') {
       return undefined;

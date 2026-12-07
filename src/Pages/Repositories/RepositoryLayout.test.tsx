@@ -1,4 +1,5 @@
 import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import RepositoryLayout from './RepositoryLayout';
 import { useAppContext } from 'middleware/AppContext';
@@ -32,7 +33,7 @@ const setupContext = (features: Record<string, unknown>) => {
 };
 
 function renderRepositoryLayout(path = '/repositories') {
-  render(
+  return render(
     <MemoryRouter initialEntries={[path]}>
       <RepositoryLayout />
     </MemoryRouter>,
@@ -88,6 +89,10 @@ describe('RepositoryLayout alerts', () => {
     );
   });
 
+  afterEach(() => {
+    sessionStorage.clear();
+  });
+
   it('hides both alerts when their flags are disabled', () => {
     renderRepositoryLayout();
 
@@ -122,6 +127,25 @@ describe('RepositoryLayout alerts', () => {
     ).not.toBeInTheDocument();
   });
 
+  it('uses the default outage title and omits the body when the custom copy is blank', () => {
+    jest.mocked(useFlag).mockImplementation((flag) => flag === serviceUnavailableFlag);
+    jest.mocked(useVariant).mockReturnValue({
+      payload: {
+        type: 'json',
+        value: JSON.stringify({ title: ' ', body: ' ' }),
+      },
+    });
+
+    renderRepositoryLayout();
+
+    expect(
+      screen.getByRole('heading', { name: /The Content Sources service is currently unavailable/ }),
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByText(/identified the issue and are working on a fix/),
+    ).not.toBeInTheDocument();
+  });
+
   it.each([false, true])(
     'shows the RPM download notice (service outage enabled: %s)',
     (outageEnabled) => {
@@ -143,6 +167,35 @@ describe('RepositoryLayout alerts', () => {
       ).toHaveLength(outageEnabled ? 1 : 0);
     },
   );
+
+  it('dismisses the info alert for the tab session and keeps the outage alert visible', async () => {
+    jest
+      .mocked(useFlag)
+      .mockImplementation((flag) => [infoAlertFlag, serviceUnavailableFlag].includes(flag));
+    const user = userEvent.setup();
+    const { unmount } = renderRepositoryLayout();
+
+    expect(screen.getByRole('heading', { name: /RPM downloads are moving/ })).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { name: /The Content Sources service is currently unavailable/ }),
+    ).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: 'Dismiss informational alert' }));
+
+    expect(
+      screen.queryByRole('heading', { name: /RPM downloads are moving/ }),
+    ).not.toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { name: /The Content Sources service is currently unavailable/ }),
+    ).toBeInTheDocument();
+
+    unmount();
+    renderRepositoryLayout();
+
+    expect(
+      screen.queryByRole('heading', { name: /RPM downloads are moving/ }),
+    ).not.toBeInTheDocument();
+  });
 
   it.each([
     { name: 'missing', payload: undefined },
