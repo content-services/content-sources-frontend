@@ -11,8 +11,7 @@ export interface Features {
   kessel?: Feature;
   extendedreleaserepos?: Feature;
   adminpartnerrepositories?: Feature;
-  /** PLACEHOLDER: Hardcoded to false until backend feature flag is implemented */
-  partnerrepos?: Feature;
+  partnerrepositories?: Feature;
 }
 
 /** A feature is usable only when the backend reports it both enabled and accessible. */
@@ -20,10 +19,6 @@ export const isFeatureOn = (feature?: Feature): boolean =>
   !!(feature?.enabled && feature?.accessible);
 
 export const getFeatures: () => Promise<Features> = async () => {
-  const { data } = await axios.get('/api/content-sources/v1/features/');
-  // TODO: Remove hardcoded partnerrepos when backend support is added
-  return {
-    ...data,
-    partnerrepos: { enabled: false, accessible: false },
-  };
+  const { data } = await axios.get<Features>('/api/content-sources/v1/features/');
+  return data;
 };
