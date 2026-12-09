@@ -1,0 +1,133 @@
+name: 'Subscription lifetime monitor'
+on:
+  schedule:
+    - cron: '0 14 * * 5' # Friday 14:00 UTC
+
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  subscription-lifetime-monitor:
+    runs-on:
+      - codebuild-content-services-int-repo-${{ github.run_id }}-${{ github.run_attempt }}
+      - instance-size:large
+      - buildspec-override:true
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v5
+        with:
+          submodules: recursive
+
+      - name: Set up sparse checkout
+        uses: ./.github/actions/sparse-checkout-utils
+
+      - name: Cache - node_modules
+        uses: actions/cache@v5
+        with:
+          path: |
+            node_modules
+            dist
+          key: ${{ runner.os }}-frontend-node-modules-${{ hashFiles('yarn.lock') }}
+          restore-keys: ${{ runner.os }}-frontend-node-modules-
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version-file: '.nvmrc'
+
+      - name: Install dependencies
+        run: yarn install --frozen-lockfile
+
+      - name: Setup Playwright
+        run: yarn playwright install chromium --only-shell
+
+      - name: Create .env file
+        run: |
+          {
+            echo "CI=true"
+            echo "RBAC=true"
+            echo "INTEGRATION=true"
+            echo "SUBSCRIPTION_LIFETIME_MONITOR=true"
+            echo "AUTH_USERS=admin,layered_repo,rhel_only,stable_sam,eus_repo"
+            echo "DOCKER_SOCKET=/var/run/docker.sock"
+            echo "BASE_URL=$STAGE_BASE_URL"
+            echo "PROXY=$RH_PROXY_URL"
+            echo "RH_CLIENT_PROXY=\"$RH_PROXY_URL\""
+          } >> .env 2>/dev/null
+          echo "✅ Environment file created successfully"
+
+          if [ -z "$STAGE_PW_CREDENTIALS" ]; then
+            echo "Error: STAGE_PW_CREDENTIALS secret is not set."
+            exit 1
+          fi
+
+          printf '%s' "$STAGE_PW_CREDENTIALS" > creds.json
+
+      - name: Run subscription lifetime monitor
+        run: yarn playwright test --grep @subscription-lifetime
+
+      - name: Publish Test Report
+        uses: ctrf-io/github-test-reporter@v1
+        with:
+          report-path: './playwright-ctrf/playwright-ctrf.json'
+        if: ${{ !cancelled() }}
+
+      - name: Store report
+        uses: actions/upload-artifact@v6
+        if: ${{ !cancelled() }}
+        with:
+          name: playwright-report-subscription-lifetime
+          path: ./playwright-ctrf
+          retention-days: 10
+
+      - name: Notify Slack on success
+        uses: slackapi/slack-github-action@v3.0.3
+        if: ${{ success() && github.event_name == 'schedule' && !cancelled() }}
+        with:
+          webhook: ${{ secrets.SLACK_WEBHOOOK }}
+          webhook-type: incoming-webhook
+          payload: |
+            {
+              "attachments": [
+                {
+                  "color": "#2EB67D",
+                  "blocks": [
+                    {
+                      "type": "section",
+                      "text": {
+                        "type": "mrkdwn",
+                        "text": "<${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}/ | :stars: Friday subscription lifetime monitor>: *SUCCESS* :partymeow:"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+
+      - name: Notify Slack on failure
+        uses: slackapi/slack-github-action@v3.0.3
+        if: ${{ failure() && github.event_name == 'schedule' && !cancelled() }}
+        with:
+          webhook: ${{ secrets.SLACK_WEBHOOOK }}
+          webhook-type: incoming-webhook
+          payload: |
+            {
+              "attachments": [
+                {
+                  "color": "#d72839",
+                  "blocks": [
+                    {
+                      "type": "section",
+                      "text": {
+                        "type": "mrkdwn",
+                        "text": "<${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}/ | :stars: Friday subscription lifetime monitor>: *FAILED* :big-sad:"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }

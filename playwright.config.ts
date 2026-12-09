@@ -115,9 +115,12 @@ export default defineConfig<CurrentsFixtures, CurrentsWorkerFixtures>({
     process.env.INTEGRATION
       ? {
           name: 'integration',
-          grepInvert: process.env.PROD
-            ? [/preview-only/, /switch-to-preview/, /local-only/]
-            : [/switch-to-preview/, /local-only/],
+          grepInvert: [
+            ...(process.env.PROD
+              ? [/preview-only/, /switch-to-preview/, /local-only/]
+              : [/switch-to-preview/, /local-only/]),
+            ...(process.env.SUBSCRIPTION_LIFETIME_MONITOR ? [] : [/subscription-lifetime/]),
+          ],
           use: {
             ...devices['Desktop Chrome'],
             storageState: `.auth/ADMIN_TOKEN.json`,
