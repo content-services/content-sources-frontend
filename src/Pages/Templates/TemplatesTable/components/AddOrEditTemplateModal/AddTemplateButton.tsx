@@ -80,6 +80,14 @@ export const AddTemplateButton = ({ isAdding, add, onClose }: Props) => {
           </DropdownItem>
         </DropdownList>
       </Dropdown>
+      <Button
+        ouiaId='wizard-cancel-btn'
+        variant={ButtonVariant.link}
+        onClick={onClose}
+        isDisabled={isAdding}
+      >
+        Cancel
+      </Button>
     </Flex>
   );
 };
