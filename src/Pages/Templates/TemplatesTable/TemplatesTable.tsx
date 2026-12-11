@@ -28,7 +28,7 @@ import { createUseStyles } from 'react-jss';
 import { SkeletonTable } from '@patternfly/react-component-groups';
 import Hide from 'components/Hide/Hide';
 import EmptyTableState from 'components/EmptyTableState/EmptyTableState';
-import ServiceUnavailableAlert from 'components/ServiceUnavailableAlert/ServiceUnavailableAlert';
+import Alerts from 'components/Alerts/Alerts';
 import { Outlet, useNavigate } from 'react-router-dom';
 import { TemplateFilterData, TemplateItem } from 'services/Templates/TemplateApi';
 import ConditionalTooltip from 'components/ConditionalTooltip/ConditionalTooltip';
@@ -50,7 +50,6 @@ import { useTemplateSystemCounts } from 'services/Systems/SystemsQueries';
 import StatusIcon from './components/StatusIcon';
 import { ExclamationTriangleIcon, ExternalLinkSquareAltIcon } from '@patternfly/react-icons';
 import spacing from '@patternfly/react-styles/css/utilities/Spacing/spacing';
-import { useFlag } from '@unleash/proxy-client-react';
 import { TEMPLATES_DOCS_URL } from 'constants/docs';
 import { abbreviateStreamName } from './helpers';
 import { RepositoriesCard } from './RepositoriesCard';
@@ -96,7 +95,6 @@ const TemplatesTable = () => {
   const [activeSortDirection, setActiveSortDirection] = useState<'asc' | 'desc'>('desc');
   const [polling, setPolling] = useState(false);
   const [pollCount, setPollCount] = useState(0);
-  const serviceUnavailable = useFlag('content-sources.service-unavailable');
 
   const defaultValues: TemplateFilterData = {
     arch: '',
@@ -249,8 +247,8 @@ const TemplatesTable = () => {
           linkUrl: TEMPLATES_DOCS_URL,
         }}
       />
+      <Alerts />
       <RepositoriesCard />
-      {serviceUnavailable && <ServiceUnavailableAlert />}
       <Grid data-ouia-component-id='content_template_list_page'>
         <Outlet />
         <Flex className={classes.topContainer}>
