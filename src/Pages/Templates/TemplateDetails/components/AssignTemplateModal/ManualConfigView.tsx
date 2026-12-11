@@ -12,7 +12,7 @@ type Props = {
 const ManualConfigView = ({ template: { uuid } }: Props) => {
   const { isLightspeedEnabled } = useAppContext();
 
-  const curlCommand = `curl --cert /etc/pki/consumer/cert.pem --key /etc/pki/consumer/key.pem -o /etc/yum.repos.d/template.repo https://cert.console.redhat.com/api/content-sources/v1/templates/${uuid}/config.repo`;
+  const curlCommand = `curl --cert /etc/pki/consumer/cert.pem --key /etc/pki/consumer/key.pem -o /etc/yum.repos.d/template.repo https://packages.redhat.com/api/content-sources/v1/templates/${uuid}/config.repo`;
 
   return (
     <Flex direction={{ default: 'column' }} gap={{ default: 'gapMd' }}>

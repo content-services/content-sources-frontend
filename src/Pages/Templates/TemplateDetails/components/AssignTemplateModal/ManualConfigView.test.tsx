@@ -23,7 +23,11 @@ describe('ManualConfigView', () => {
     fireEvent.click(screen.getAllByLabelText('Show content')[0]);
     expect(screen.getByText('subscription-manager register')).toBeInTheDocument();
     fireEvent.click(screen.getAllByLabelText('Show content')[1]);
-    expect(screen.getByText(/templates\/template-uuid\/config\.repo/)).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        /https:\/\/packages\.redhat\.com\/api\/content-sources\/v1\/templates\/template-uuid\/config\.repo/,
+      ),
+    ).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Systems.' })).toHaveAttribute(
       'href',
       'insights/patch/systems/',
