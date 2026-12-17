@@ -37,6 +37,7 @@ playwright-report/
 playwright-ctrf/
 blob-report/
 playwright/.cache/
+subscription-lifetime-warnings.json
 .env
 .auth
 bin

@@ -9,15 +9,19 @@
  *   or when expected subscription data is missing or unreadable
  *
  * Intended to run weekly using the friday-subscription-monitor workflow.
- * Excluded from normal integration runs unless SUBSCRIPTION_LIFETIME_MONITOR=true.
+ * Excluded from normal integration runs unless SUBSCRIPTION_LIFETIME_MONITOR is
+ * exactly "true" (other values, including "false", are ignored).
  */
 
 import { test, expect, request, type APIRequestContext } from '@playwright/test';
+import fs from 'fs';
+import path from 'path';
 import { getStoredToken } from 'test-utils';
 
 const WARN_DAYS = 30;
 const FAIL_DAYS = 7;
 const MS_PER_DAY = 24 * 60 * 60 * 1000;
+const WARNINGS_FILE = path.join(process.cwd(), 'subscription-lifetime-warnings.json');
 
 const INACTIVE_SUBSCRIPTION_STATUSES = new Set([
   'expired',
@@ -88,11 +92,20 @@ const isInactiveSubscription = (subscription: ProductSubscription): boolean => {
   return INACTIVE_SUBSCRIPTION_STATUSES.has(subscription.status.toLowerCase());
 };
 
-const logWarning = (message: string) => {
+const recordWarning = (message: string, warnings: string[]) => {
+  warnings.push(message);
   console.warn(message);
   if (process.env.CI) {
     console.log(`::warning::${message}`);
   }
+};
+
+const writeWarningsFile = (warnings: string[]) => {
+  if (warnings.length === 0) {
+    fs.rmSync(WARNINGS_FILE, { force: true });
+    return;
+  }
+  fs.writeFileSync(WARNINGS_FILE, JSON.stringify(warnings, null, 2));
 };
 
 const createAccountRequestContext = async (token: string): Promise<APIRequestContext> =>
@@ -141,6 +154,7 @@ const checkAccountSubscriptions = async (
   token: string,
   now: Date,
   criticalFindings: CriticalFinding[],
+  warnings: string[],
 ) => {
   const api = await createAccountRequestContext(token);
 
@@ -209,8 +223,9 @@ const checkAccountSubscriptions = async (
         }
 
         if (daysRemaining < WARN_DAYS) {
-          logWarning(
+          recordWarning(
             `Account "${account.key}" subscription for ${productLabel} (SKU ${product.sku}, #${subscriptionNumber}) expires in ${daysRemaining} day(s) on ${subscription.endDate}`,
+            warnings,
           );
         }
 
@@ -233,6 +248,7 @@ test.describe('Subscription lifetime monitor', { tag: '@subscription-lifetime' }
 
     const now = new Date();
     const criticalFindings: CriticalFinding[] = [];
+    const warnings: string[] = [];
 
     const accountsWithTokens: Array<MonitorAccount & { token: string }> = [];
     for (const account of MONITOR_ACCOUNTS) {
@@ -250,7 +266,7 @@ test.describe('Subscription lifetime monitor', { tag: '@subscription-lifetime' }
     for (const account of accountsWithTokens) {
       await test.step(`Check subscriptions for ${account.key}`, async () => {
         try {
-          await checkAccountSubscriptions(account, account.token, now, criticalFindings);
+          await checkAccountSubscriptions(account, account.token, now, criticalFindings, warnings);
         } catch (error) {
           const details = error instanceof Error ? error.message : String(error);
           criticalFindings.push({
@@ -260,6 +276,8 @@ test.describe('Subscription lifetime monitor', { tag: '@subscription-lifetime' }
         }
       });
     }
+
+    writeWarningsFile(warnings);
 
     expect(
       criticalFindings,

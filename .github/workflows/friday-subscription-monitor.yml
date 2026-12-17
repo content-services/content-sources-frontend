@@ -84,6 +84,30 @@ jobs:
           path: ./playwright-ctrf
           retention-days: 10
 
+      - name: Prepare Slack warning block
+        id: slack_warnings
+        if: ${{ success() && github.event_name == 'schedule' && !cancelled() }}
+        shell: bash
+        run: |
+          if [[ -f subscription-lifetime-warnings.json ]]; then
+            if block=$(jq -c '
+              {
+                type: "section",
+                text: {
+                  type: "mrkdwn",
+                  text: (":warning: *Active warnings:*\n" + (map("• " + .) | join("\n")))
+                }
+              }
+            ' subscription-lifetime-warnings.json 2>/dev/null); then
+              if [[ -n "$block" ]]; then
+                echo "block=,$block" >> "$GITHUB_OUTPUT"
+                echo "color=#ECB22E" >> "$GITHUB_OUTPUT"
+                exit 0
+              fi
+            fi
+          fi
+          echo "color=#2EB67D" >> "$GITHUB_OUTPUT"
+
       - name: Notify Slack on success
         uses: slackapi/slack-github-action@v3.0.3
         if: ${{ success() && github.event_name == 'schedule' && !cancelled() }}
@@ -94,7 +118,7 @@ jobs:
             {
               "attachments": [
                 {
-                  "color": "#2EB67D",
+                  "color": "${{ steps.slack_warnings.outputs.color }}",
                   "blocks": [
                     {
                       "type": "section",
@@ -103,6 +127,7 @@ jobs:
                         "text": "<${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}/ | :stars: Friday subscription lifetime monitor>: *SUCCESS* :partymeow:"
                       }
                     }
+                    ${{ steps.slack_warnings.outputs.block }}
                   ]
                 }
               ]
