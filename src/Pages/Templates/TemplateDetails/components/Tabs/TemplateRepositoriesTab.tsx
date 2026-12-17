@@ -13,7 +13,7 @@ import {
   PaginationVariant,
   TextInput,
 } from '@patternfly/react-core';
-import { SearchIcon } from '@patternfly/react-icons';
+import { RhMicronsSearchIcon } from '@patternfly/react-icons';
 
 import {
   useFetchTemplate,
@@ -131,7 +131,7 @@ export default function TemplateRepositoriesTab() {
             value={searchQuery}
             onChange={(_event, value) => setSearchQuery(value)}
             type='search'
-            customIcon={<SearchIcon />}
+            customIcon={<RhMicronsSearchIcon />}
           />
         </InputGroupItem>
         <Pagination

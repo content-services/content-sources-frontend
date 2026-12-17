@@ -4,7 +4,7 @@ import {
   t_global_color_status_success_100 as global_success_color_100,
   t_global_color_status_danger_100 as global_danger_color_100,
 } from '@patternfly/react-tokens';
-import { CheckCircleIcon, ExclamationCircleIcon } from '@patternfly/react-icons';
+import { RhUiCheckCircleFillIcon, RhUiErrorFillIcon } from '@patternfly/react-icons';
 import { createUseStyles } from 'react-jss';
 
 const red = global_danger_color_100.value;
@@ -49,7 +49,7 @@ const ContentValidity = ({ touched, errors, loading }: Props) => {
       return (
         <Flex alignContent={{ default: 'alignContentCenter' }} direction={{ default: 'row' }}>
           <FlexItem spacer={{ default: 'spacerSm' }}>
-            <CheckCircleIcon color={green} />
+            <RhUiCheckCircleFillIcon color={green} />
           </FlexItem>
           <FlexItem>
             <span className={classes.green}>Valid</span>
@@ -60,7 +60,7 @@ const ContentValidity = ({ touched, errors, loading }: Props) => {
       return (
         <Flex alignContent={{ default: 'alignContentCenter' }} direction={{ default: 'row' }}>
           <FlexItem spacer={{ default: 'spacerSm' }}>
-            <ExclamationCircleIcon color={red} />
+            <RhUiErrorFillIcon color={red} />
           </FlexItem>
           <FlexItem>
             <span className={classes.red}>Invalid</span>

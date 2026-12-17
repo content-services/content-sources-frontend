@@ -10,7 +10,7 @@ import {
   ModalHeader,
   ModalVariant,
 } from '@patternfly/react-core';
-import { ExternalLinkSquareAltIcon } from '@patternfly/react-icons';
+import { RhMicronsExternalLinkIcon } from '@patternfly/react-icons';
 import { useParams } from 'react-router-dom';
 import { REPOSITORIES_DOCS_URL } from 'constants/docs';
 import { useNavigateTo } from 'Hooks/navigation/useNavigateTo';
@@ -51,7 +51,7 @@ export default function MarkAsPartnerModal() {
           href={REPOSITORIES_DOCS_URL}
           target='_blank'
           rel='noopener noreferrer'
-          icon={<ExternalLinkSquareAltIcon />}
+          icon={<RhMicronsExternalLinkIcon />}
           iconPosition='end'
           ouiaId='mark-as-partner-learn-more'
           isInline

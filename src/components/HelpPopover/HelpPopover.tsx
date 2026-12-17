@@ -1,5 +1,5 @@
 import { PopoverProps, Popover, Button } from '@patternfly/react-core';
-import { ExternalLinkSquareAltIcon, HelpIcon } from '@patternfly/react-icons';
+import { RhMicronsExternalLinkIcon, RhUiQuestionMarkCircleIcon } from '@patternfly/react-icons';
 
 export type HelpPopoverProps = {
   linkText: string;
@@ -13,7 +13,7 @@ const HelpPopover = ({
   headerContent,
   bodyContent,
   position = 'top-start',
-  children = <Button variant='plain' icon={<HelpIcon />} />,
+  children = <Button variant='plain' icon={<RhUiQuestionMarkCircleIcon />} />,
   ...props
 }: HelpPopoverProps) => (
   <Popover
@@ -24,7 +24,7 @@ const HelpPopover = ({
       <Button
         variant='link'
         component='a'
-        icon={<ExternalLinkSquareAltIcon />}
+        icon={<RhMicronsExternalLinkIcon />}
         iconPosition='end'
         href={linkUrl}
         target='_blank'

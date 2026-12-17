@@ -27,7 +27,7 @@ import { useAppContext } from 'middleware/AppContext';
 import { ADD_ROUTE, TEMPLATES_ROUTE, SYSTEMS_ROUTE } from 'Routes/constants';
 import Hide from 'components/Hide/Hide';
 import SystemsDeleteKebab from 'components/SharedTables/SystemsTable/Components/SystemsDeleteKebab';
-import { SearchIcon } from '@patternfly/react-icons';
+import { RhMicronsSearchIcon } from '@patternfly/react-icons';
 import { AssignmentMethods } from '../AssignTemplateModal/components/AssignmentMethodSelect';
 import useDebounce from 'Hooks/useDebounce';
 import useCompatibleSystems from 'Hooks/useCompatibleSystems';
@@ -237,7 +237,7 @@ export default function TemplateSystemsTab() {
                 value={searchQuery}
                 onChange={(_event, value) => setSearchQuery(value)}
                 type='search'
-                customIcon={<SearchIcon />}
+                customIcon={<RhMicronsSearchIcon />}
               />
             </InputGroupItem>
             <FlexItem className={classes.actions}>

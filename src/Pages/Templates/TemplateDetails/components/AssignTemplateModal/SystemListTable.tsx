@@ -15,7 +15,7 @@ import { t_global_color_disabled_100 as global_disabled_color_100 } from '@patte
 import { createUseStyles } from 'react-jss';
 import { useEffect, useState } from 'react';
 import type { SystemItem } from 'services/Systems/SystemsApi';
-import { TagIcon } from '@patternfly/react-icons';
+import { RhUiTagIcon } from '@patternfly/react-icons';
 import { reduceStringToCharsWithEllipsis } from 'helpers';
 import useRootPath from 'Hooks/useRootPath';
 import { TEMPLATES_ROUTE } from 'Routes/constants';
@@ -163,7 +163,7 @@ export default function SystemListTable({
                     />
                   </Td>
                   <Td className={tags.length ? '' : classes.forceDisabled}>
-                    <TagIcon className={classes.rightMargin} />
+                    <RhUiTagIcon className={classes.rightMargin} />
                     {tags.length}
                   </Td>
                   <Td>

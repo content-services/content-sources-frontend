@@ -3,7 +3,7 @@ import { css } from '@patternfly/react-styles';
 import spacing from '@patternfly/react-styles/css/utilities/Spacing/spacing';
 
 import { useRepoConfig } from '../hooks/useRepoConfig';
-import { CheckIcon, CopyIcon, DownloadIcon } from '@patternfly/react-icons';
+import { RhMicronsCheckmarkIcon, RhUiCopyIcon, RhUiDownloadIcon } from '@patternfly/react-icons';
 
 interface Props {
   repoUUID: string;
@@ -18,12 +18,12 @@ const LatestRepoConfig = ({ repoUUID, className }: Props) => {
       <Button
         variant='tertiary'
         size='sm'
-        icon={copied ? <CheckIcon /> : <CopyIcon />}
+        icon={copied ? <RhMicronsCheckmarkIcon /> : <RhUiCopyIcon />}
         onClick={copyRepoConfig}
       >
         {copied ? 'Copied' : 'Copy'}
       </Button>
-      <Button variant='tertiary' size='sm' icon={<DownloadIcon />} onClick={downloadRepoConfig}>
+      <Button variant='tertiary' size='sm' icon={<RhUiDownloadIcon />} onClick={downloadRepoConfig}>
         Download
       </Button>
     </>

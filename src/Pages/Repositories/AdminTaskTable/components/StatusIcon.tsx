@@ -1,8 +1,8 @@
 import {
-  CheckCircleIcon,
-  ExclamationCircleIcon,
-  BanIcon,
-  ClockIcon,
+  RhUiCheckCircleFillIcon,
+  RhUiErrorFillIcon,
+  RhUiBanIcon,
+  RhUiClockIcon,
 } from '@patternfly/react-icons';
 import { Flex, FlexItem, Spinner } from '@patternfly/react-core';
 import StatusText from 'components/StatusText/StatusText';
@@ -63,7 +63,7 @@ const StatusIcon = ({ status, removeText = false }: Props) => {
       return (
         <Flex alignContent={{ default: 'alignContentCenter' }} direction={{ default: 'row' }}>
           <FlexItem spacer={{ default: 'spacerSm' }}>
-            <ExclamationCircleIcon className={classes.red} />
+            <RhUiErrorFillIcon className={classes.red} />
           </FlexItem>
           {!removeText && (
             <FlexItem>
@@ -76,7 +76,7 @@ const StatusIcon = ({ status, removeText = false }: Props) => {
       return (
         <Flex alignContent={{ default: 'alignContentCenter' }} direction={{ default: 'row' }}>
           <FlexItem spacer={{ default: 'spacerSm' }}>
-            <CheckCircleIcon className={classes.green} />
+            <RhUiCheckCircleFillIcon className={classes.green} />
           </FlexItem>
           {!removeText && (
             <FlexItem>
@@ -89,7 +89,7 @@ const StatusIcon = ({ status, removeText = false }: Props) => {
       return (
         <Flex alignContent={{ default: 'alignContentCenter' }} direction={{ default: 'row' }}>
           <FlexItem spacer={{ default: 'spacerSm' }}>
-            <BanIcon className={classes.red} />
+            <RhUiBanIcon className={classes.red} />
           </FlexItem>
           {!removeText && (
             <FlexItem>
@@ -102,7 +102,7 @@ const StatusIcon = ({ status, removeText = false }: Props) => {
       return (
         <Flex alignContent={{ default: 'alignContentCenter' }} direction={{ default: 'row' }}>
           <FlexItem spacer={{ default: 'spacerSm' }}>
-            <ClockIcon className={classes.gold} />
+            <RhUiClockIcon className={classes.gold} />
           </FlexItem>
           {!removeText && (
             <FlexItem>

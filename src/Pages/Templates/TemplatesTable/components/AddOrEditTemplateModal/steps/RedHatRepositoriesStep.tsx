@@ -19,7 +19,7 @@ import { createUseStyles } from 'react-jss';
 import { ContentItem, ContentOrigin } from 'services/Content/ContentApi';
 import { useState } from 'react';
 import { useContentListQuery } from 'services/Content/ContentQueries';
-import { SearchIcon } from '@patternfly/react-icons';
+import { RhMicronsSearchIcon } from '@patternfly/react-icons';
 import EmptyTableState from 'components/EmptyTableState/EmptyTableState';
 import { useHref } from 'react-router-dom';
 import Hide from 'components/Hide/Hide';
@@ -162,7 +162,7 @@ export default function RedHatRepositoriesStep() {
                     value={searchQuery}
                     onChange={(_event, value) => setSearchQuery(value)}
                     type='search'
-                    customIcon={<SearchIcon />}
+                    customIcon={<RhMicronsSearchIcon />}
                   />
                 </InputGroupItem>
               </InputGroup>

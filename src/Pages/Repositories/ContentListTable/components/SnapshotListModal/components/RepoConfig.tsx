@@ -2,7 +2,7 @@ import { Button, Flex, FlexItem, Icon } from '@patternfly/react-core';
 import { createUseStyles } from 'react-jss';
 import { t_global_color_disabled_100 as global_disabled_color_100 } from '@patternfly/react-tokens';
 
-import { CheckIcon, CopyIcon, DownloadIcon } from '@patternfly/react-icons';
+import { RhMicronsCheckmarkIcon, RhUiCopyIcon, RhUiDownloadIcon } from '@patternfly/react-icons';
 import { useRepoConfig } from '../hooks/useRepoConfig';
 
 const useStyles = createUseStyles({
@@ -28,7 +28,7 @@ const RepoConfig = ({ repoUUID, snapUUID }: Props) => {
     <Flex>
       <FlexItem>
         <Button
-          icon={<Icon>{copied ? <CheckIcon /> : <CopyIcon />}</Icon>}
+          icon={<Icon>{copied ? <RhMicronsCheckmarkIcon /> : <RhUiCopyIcon />}</Icon>}
           ouiaId='repo_config_file_copy_button'
           aria-label={copied ? 'Copied' : 'Copy repository config'}
           variant='link'
@@ -41,7 +41,7 @@ const RepoConfig = ({ repoUUID, snapUUID }: Props) => {
         <Button
           icon={
             <Icon>
-              <DownloadIcon />
+              <RhUiDownloadIcon />
             </Icon>
           }
           ouiaId='repo_config_file_download_button'

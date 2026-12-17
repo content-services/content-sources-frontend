@@ -1,12 +1,12 @@
 import { EmptyState, EmptyStateBody, EmptyStateVariant, Grid } from '@patternfly/react-core';
-import { LockIcon } from '@patternfly/react-icons';
+import { RhUiLockIcon } from '@patternfly/react-icons';
 
 export const NoPermissionsPage: React.FunctionComponent = () => (
   <>
     <Grid style={{ margin: '24px' }}>
       <EmptyState
         headingLevel='h5'
-        icon={LockIcon}
+        icon={RhUiLockIcon}
         titleText='You do not have access'
         variant={EmptyStateVariant.full}
       >

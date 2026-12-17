@@ -1,5 +1,5 @@
 import { Button, Content, ContentVariants, Flex, FlexItem, Icon } from '@patternfly/react-core';
-import { ExclamationTriangleIcon } from '@patternfly/react-icons';
+import { RhUiWarningFillIcon } from '@patternfly/react-icons';
 import { reduceStringToCharsWithEllipsis } from '../../../../../../helpers';
 import { PATCH_SYSTEMS_ROUTE } from '../../../../../../Routes/constants';
 import type { SystemItem } from '../../../../../../services/Systems/SystemsApi';
@@ -76,7 +76,7 @@ export default function SystemNameCell({
           <HelpPopover
             key={warning.key}
             headerContent={warning.title}
-            headerIcon={<ExclamationTriangleIcon />}
+            headerIcon={<RhUiWarningFillIcon />}
             alertSeverityVariant='warning'
             position='right'
             triggerAction='hover'
@@ -86,7 +86,7 @@ export default function SystemNameCell({
             bodyContent={<Content component={ContentVariants.small}>{warning.description}</Content>}
           >
             <Icon data-ouia-component-id='system-list-warning-icon' status='warning'>
-              <ExclamationTriangleIcon />
+              <RhUiWarningFillIcon />
             </Icon>
           </HelpPopover>
         ))}

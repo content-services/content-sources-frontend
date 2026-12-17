@@ -40,7 +40,7 @@ import { useQueryClient } from '@tanstack/react-query';
 import { useAppContext } from 'middleware/AppContext';
 import ConditionalTooltip from 'components/ConditionalTooltip/ConditionalTooltip';
 import UrlWithExternalIcon from 'components/UrlWithLinkIcon/UrlWithLinkIcon';
-import { SearchIcon } from '@patternfly/react-icons';
+import { RhMicronsSearchIcon } from '@patternfly/react-icons';
 import useDebounce from 'Hooks/useDebounce';
 import EmptyTableState from 'components/EmptyTableState/EmptyTableState';
 import DeleteKebab from 'components/DeleteKebab/DeleteKebab';
@@ -322,7 +322,7 @@ const PopularRepositoriesTable = () => {
                   isDisabled={isLoading}
                   type='search'
                   id='search'
-                  customIcon={<SearchIcon />}
+                  customIcon={<RhMicronsSearchIcon />}
                   ouiaId='popular_filter_search'
                   placeholder='Filter by name or URL'
                   value={searchValue}

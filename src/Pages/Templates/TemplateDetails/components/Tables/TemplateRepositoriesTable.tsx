@@ -26,7 +26,7 @@ import {
   ThProps,
   Tr,
 } from '@patternfly/react-table';
-import { ExclamationTriangleIcon } from '@patternfly/react-icons';
+import { RhUiWarningFillIcon } from '@patternfly/react-icons';
 
 const useStyles = createUseStyles({
   mainContainer: {
@@ -153,7 +153,7 @@ export default function TemplateRepositoriesTable({
                             enableFlip
                           >
                             <Icon status='warning' isInline>
-                              <ExclamationTriangleIcon />
+                              <RhUiWarningFillIcon />
                             </Icon>
                           </ConditionalTooltip>
                         </FlexItem>

@@ -1,7 +1,7 @@
 import {
-  CheckCircleIcon,
-  ExclamationCircleIcon,
-  ExclamationTriangleIcon,
+  RhUiCheckCircleFillIcon,
+  RhUiErrorFillIcon,
+  RhUiWarningFillIcon,
 } from '@patternfly/react-icons';
 import {
   Button,
@@ -144,7 +144,7 @@ const StatusIcon = ({
           direction={{ default: 'row' }}
         >
           <FlexItem spacer={{ default: 'spacerSm' }}>
-            <CheckCircleIcon color={green} />
+            <RhUiCheckCircleFillIcon color={green} />
           </FlexItem>
           <FlexItem>
             <StatusText>Valid</StatusText>
@@ -159,14 +159,14 @@ const StatusIcon = ({
           direction={{ default: 'row' }}
         >
           <FlexItem spacer={{ default: 'spacerSm' }}>
-            <ExclamationCircleIcon color={red} />
+            <RhUiErrorFillIcon color={red} />
           </FlexItem>
           <FlexItem>
             <Popover
               aria-label='invalid popover'
               alertSeverityVariant='danger'
               headerContent='Invalid'
-              headerIcon={<ExclamationCircleIcon />}
+              headerIcon={<RhUiErrorFillIcon />}
               bodyContent={
                 <PopoverDescription
                   error={showError(last_snapshot_task?.error, error)}
@@ -195,14 +195,14 @@ const StatusIcon = ({
           direction={{ default: 'row' }}
         >
           <FlexItem spacer={{ default: 'spacerSm' }}>
-            <ExclamationTriangleIcon color={gold} />
+            <RhUiWarningFillIcon color={gold} />
           </FlexItem>
           <FlexItem>
             <Popover
               aria-label='unavailable popover'
               alertSeverityVariant='warning'
               headerContent='Unavailable'
-              headerIcon={<ExclamationTriangleIcon />}
+              headerIcon={<RhUiWarningFillIcon />}
               bodyContent={
                 <PopoverDescription
                   error={showError(last_snapshot_task?.error, error)}

@@ -3,7 +3,7 @@ import { Button, ExpandableSection, Grid, Spinner, Content } from '@patternfly/r
 import { useMemo, useState } from 'react';
 import { createUseStyles } from 'react-jss';
 import { useChrome } from '@redhat-cloud-services/frontend-components/useChrome';
-import { ArrowRightIcon } from '@patternfly/react-icons';
+import { RhUiArrowRightIcon } from '@patternfly/react-icons';
 
 const useStyles = createUseStyles({
   quickstartContainer: {
@@ -73,7 +73,7 @@ export default function RepositoryQuickStart() {
             quickStartLoading ? (
               <Spinner size='md' className={classes.quickstartSpinner} />
             ) : (
-              <ArrowRightIcon />
+              <RhUiArrowRightIcon />
             )
           }
           variant='link'

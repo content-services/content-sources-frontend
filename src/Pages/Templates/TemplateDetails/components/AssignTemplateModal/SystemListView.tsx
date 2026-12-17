@@ -25,7 +25,7 @@ import {
   Title,
   Spinner,
 } from '@patternfly/react-core';
-import { SearchIcon, FilterIcon, SyncAltIcon } from '@patternfly/react-icons';
+import { RhMicronsSearchIcon, RhUiFilterIcon, RhUiSyncIcon } from '@patternfly/react-icons';
 import TagsFilter from '../../../../../components/TagsFilter/TagsFilter';
 import { InnerScrollContainer } from '@patternfly/react-table';
 import Hide from '../../../../../components/Hide/Hide';
@@ -239,7 +239,7 @@ const SystemListView = ({
             id='search'
             type='search'
             className={classes.fullWidth}
-            customIcon={<SearchIcon />}
+            customIcon={<RhMicronsSearchIcon />}
             ouiaId='filter_search'
             placeholder='Filter by name'
             value={searchQuery}
@@ -264,7 +264,7 @@ const SystemListView = ({
             id='refreshSystemsList'
             ouiaId='refresh_systems_list'
             variant='link'
-            icon={isFetching ? <Spinner isInline /> : <SyncAltIcon />}
+            icon={isFetching ? <Spinner isInline /> : <RhUiSyncIcon />}
             isDisabled={isLoading || isFetching}
             onClick={() => queryClient.invalidateQueries({ queryKey: [GET_SYSTEMS_KEY] })}
             className={spacing.py_0}
@@ -293,7 +293,7 @@ const SystemListView = ({
                   }}
                   toggle={(toggleRef) => (
                     <MenuToggle
-                      icon={<FilterIcon />}
+                      icon={<RhUiFilterIcon />}
                       ref={toggleRef}
                       className={classes.fullWidth}
                       aria-label='filterSelectionDropdown'
