@@ -1,5 +1,5 @@
 import { HelperText, HelperTextItem, FormHelperText } from '@patternfly/react-core';
-import { ExclamationCircleIcon } from '@patternfly/react-icons';
+import { RhUiErrorFillIcon } from '@patternfly/react-icons';
 export type HelperTextVariant = 'default' | 'indeterminate' | 'warning' | 'success' | 'error';
 
 interface Props {
@@ -18,7 +18,7 @@ const CustomHelperText = ({
   (!!textValue || !!defaultText) && !hide ? (
     <FormHelperText>
       <HelperText>
-        <HelperTextItem icon={<ExclamationCircleIcon />} variant={variant}>
+        <HelperTextItem icon={<RhUiErrorFillIcon />} variant={variant}>
           {textValue ? textValue : defaultText}
         </HelperTextItem>
       </HelperText>

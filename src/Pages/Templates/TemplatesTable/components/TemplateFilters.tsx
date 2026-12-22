@@ -16,7 +16,7 @@ import {
   TreeViewDataItem,
 } from '@patternfly/react-core';
 
-import { FilterIcon, SearchIcon } from '@patternfly/react-icons';
+import { RhUiFilterIcon, RhMicronsSearchIcon } from '@patternfly/react-icons';
 import Hide from 'components/Hide/Hide';
 import { NameLabel, RepositoryParamsResponse } from 'services/Content/ContentApi';
 import { useQueryClient } from '@tanstack/react-query';
@@ -298,7 +298,7 @@ const Filters = ({ isLoading, setFilterData, filterData }: Props) => {
               value={searchQuery}
               onChange={(_event, value) => setSearchQuery(value)}
               type='search'
-              customIcon={<SearchIcon />}
+              customIcon={<RhMicronsSearchIcon />}
             />
           </InputGroupItem>
         );
@@ -436,7 +436,7 @@ const Filters = ({ isLoading, setFilterData, filterData }: Props) => {
                   }}
                   toggle={(toggleRef) => (
                     <MenuToggle
-                      icon={<FilterIcon />}
+                      icon={<RhUiFilterIcon />}
                       ref={toggleRef}
                       aria-label='filterSelectionDropdown'
                       id='filterSelectionDropdown'

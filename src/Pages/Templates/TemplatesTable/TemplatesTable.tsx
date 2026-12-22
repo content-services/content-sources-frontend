@@ -48,7 +48,7 @@ import useDistributionDetails from '../../../Hooks/useDistributionDetails';
 import { useTemplateList } from 'services/Templates/TemplateQueries';
 import { useTemplateSystemCounts } from 'services/Systems/SystemsQueries';
 import StatusIcon from './components/StatusIcon';
-import { ExclamationTriangleIcon, ExternalLinkSquareAltIcon } from '@patternfly/react-icons';
+import { RhUiWarningFillIcon, RhMicronsExternalLinkIcon } from '@patternfly/react-icons';
 import spacing from '@patternfly/react-styles/css/utilities/Spacing/spacing';
 import { TEMPLATES_DOCS_URL } from 'constants/docs';
 import { abbreviateStreamName } from './helpers';
@@ -363,7 +363,7 @@ const TemplatesTable = () => {
                                 enableFlip
                               >
                                 <Icon status='warning' isInline>
-                                  <ExclamationTriangleIcon />
+                                  <RhUiWarningFillIcon />
                                 </Icon>
                               </ConditionalTooltip>
                             </FlexItem>
@@ -511,7 +511,7 @@ const TemplatesTable = () => {
                   variant='link'
                   component='a'
                   href={TEMPLATES_DOCS_URL}
-                  icon={<ExternalLinkSquareAltIcon />}
+                  icon={<RhMicronsExternalLinkIcon />}
                   iconPosition='end'
                   target='_blank'
                   rel='noopener noreferrer'

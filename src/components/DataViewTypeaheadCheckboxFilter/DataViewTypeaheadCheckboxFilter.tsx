@@ -23,7 +23,7 @@ import {
   ToolbarLabel,
   ToolbarFilter,
 } from '@patternfly/react-core';
-import { AngleDownIcon, TimesIcon } from '@patternfly/react-icons';
+import { RhMicronsCaretDownIcon, RhMicronsCloseIcon } from '@patternfly/react-icons';
 
 const isToolbarLabel = (label: string | ToolbarLabel): label is ToolbarLabel =>
   typeof label === 'object' && 'key' in label;
@@ -199,7 +199,7 @@ export const DataViewTypeaheadCheckboxFilter: FC<DataViewTypeaheadCheckboxFilter
                   variant='plain'
                   aria-label={`Clear ${title} search`}
                   isDisabled={isDisabled}
-                  icon={<TimesIcon />}
+                  icon={<RhMicronsCloseIcon />}
                   onClick={() => {
                     setSearch('');
                     setFocusedIndex(null);
@@ -214,7 +214,7 @@ export const DataViewTypeaheadCheckboxFilter: FC<DataViewTypeaheadCheckboxFilter
                 aria-label={`Toggle ${title} filter`}
                 isExpanded={menuIsOpen}
                 isDisabled={isDisabled}
-                icon={<AngleDownIcon />}
+                icon={<RhMicronsCaretDownIcon />}
               />
             </TextInputGroupUtilities>
           </TextInputGroup>

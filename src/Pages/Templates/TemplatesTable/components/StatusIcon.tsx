@@ -1,4 +1,4 @@
-import { CheckCircleIcon, ExclamationCircleIcon } from '@patternfly/react-icons';
+import { RhUiCheckCircleFillIcon, RhUiErrorFillIcon } from '@patternfly/react-icons';
 import { Button, Flex, FlexItem, Popover, Spinner, Tooltip } from '@patternfly/react-core';
 import StatusText from 'components/StatusText/StatusText';
 import {
@@ -58,7 +58,7 @@ const StatusIcon = ({ uuid, last_update_snapshot_error, last_update_task }: Prop
         direction={{ default: 'row' }}
       >
         <FlexItem spacer={{ default: 'spacerSm' }}>
-          <CheckCircleIcon color={green} />
+          <RhUiCheckCircleFillIcon color={green} />
         </FlexItem>
         <FlexItem>
           <StatusText>Valid</StatusText>
@@ -95,14 +95,14 @@ const StatusIcon = ({ uuid, last_update_snapshot_error, last_update_task }: Prop
         direction={{ default: 'row' }}
       >
         <FlexItem spacer={{ default: 'spacerSm' }}>
-          <ExclamationCircleIcon color={red} />
+          <RhUiErrorFillIcon color={red} />
         </FlexItem>
         <FlexItem>
           <Popover
             aria-label='invalid popover'
             alertSeverityVariant='danger'
             headerContent='Invalid'
-            headerIcon={<ExclamationCircleIcon />}
+            headerIcon={<RhUiErrorFillIcon />}
             bodyContent={showError(last_update_snapshot_error, last_update_task?.error ?? '')}
             position='left'
           >

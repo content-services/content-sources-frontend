@@ -6,7 +6,7 @@ import { reduceStringToCharsWithEllipsis } from 'helpers';
 import ConditionalTooltip from 'components/ConditionalTooltip/ConditionalTooltip';
 import { createUseStyles } from 'react-jss';
 import { c_popover_m_danger__title_icon_Color } from '@patternfly/react-tokens';
-import { FileIcon, TimesIcon } from '@patternfly/react-icons';
+import { RhUiDocumentIcon, RhMicronsCloseIcon } from '@patternfly/react-icons';
 import Hide from 'components/Hide/Hide';
 
 const useStyles = createUseStyles({
@@ -86,7 +86,9 @@ export default function UploadStatusItem({
 
   return (
     <li className={css(styles.multipleFileUploadStatusItem, className)} {...props}>
-      <div className={styles.multipleFileUploadStatusItemIcon}>{fileIcon || <FileIcon />}</div>
+      <div className={styles.multipleFileUploadStatusItemIcon}>
+        {fileIcon || <RhUiDocumentIcon />}
+      </div>
       <div className={styles.multipleFileUploadStatusItemMain + ' ' + classes.statusMinWidth}>
         <div className='pf-v6-screen-reader' aria-live='polite'>
           {progressAriaLiveMessage &&
@@ -123,7 +125,7 @@ export default function UploadStatusItem({
       <Flex direction={{ default: 'column' }} className={styles.multipleFileUploadStatusItemIcon}>
         <Hide hide={!!hideClearButton}>
           <Button
-            icon={<TimesIcon />}
+            icon={<RhMicronsCloseIcon />}
             variant='plain'
             isDanger
             aria-label={buttonAriaLabel}

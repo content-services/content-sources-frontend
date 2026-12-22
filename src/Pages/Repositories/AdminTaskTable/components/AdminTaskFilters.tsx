@@ -12,7 +12,7 @@ import {
   DropdownList,
 } from '@patternfly/react-core';
 
-import { FilterIcon, SearchIcon } from '@patternfly/react-icons';
+import { RhUiFilterIcon, RhMicronsSearchIcon } from '@patternfly/react-icons';
 import Hide from 'components/Hide/Hide';
 import useDebounce from 'Hooks/useDebounce';
 import { createUseStyles } from 'react-jss';
@@ -121,7 +121,7 @@ const AdminTaskFilters = ({ isLoading, setFilterData, filterData }: Props) => {
         return (
           <TextInput
             type='search'
-            customIcon={<SearchIcon />}
+            customIcon={<RhMicronsSearchIcon />}
             className={classes.filter}
             isDisabled={isLoading}
             id='account-id'
@@ -138,7 +138,7 @@ const AdminTaskFilters = ({ isLoading, setFilterData, filterData }: Props) => {
             id='org-id'
             className={classes.filter}
             type='search'
-            customIcon={<SearchIcon />}
+            customIcon={<RhMicronsSearchIcon />}
             ouiaId='filter_org_id'
             placeholder='Filter by org ID'
             value={orgId}
@@ -251,7 +251,7 @@ const AdminTaskFilters = ({ isLoading, setFilterData, filterData }: Props) => {
           }}
           toggle={(toggleRef) => (
             <MenuToggle
-              icon={<FilterIcon />}
+              icon={<RhUiFilterIcon />}
               ref={toggleRef}
               className={classes.filter}
               aria-label='filterSelectionDropdown'

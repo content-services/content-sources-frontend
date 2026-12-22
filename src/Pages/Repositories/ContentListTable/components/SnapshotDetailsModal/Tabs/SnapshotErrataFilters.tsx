@@ -12,7 +12,7 @@ import {
   MenuToggle,
 } from '@patternfly/react-core';
 
-import { FilterIcon, SearchIcon } from '@patternfly/react-icons';
+import { RhUiFilterIcon, RhMicronsSearchIcon } from '@patternfly/react-icons';
 
 import { createUseStyles } from 'react-jss';
 import useDebounce from 'Hooks/useDebounce';
@@ -109,7 +109,7 @@ export default function SnapshotErrataFilters({ isLoading, setFilterData, filter
             placeholder='Filter by name/synopsis'
             value={search}
             type='search'
-            customIcon={<SearchIcon />}
+            customIcon={<RhMicronsSearchIcon />}
             onChange={(_event, value) => setSearch(value)}
           />
         );
@@ -206,7 +206,7 @@ export default function SnapshotErrataFilters({ isLoading, setFilterData, filter
           }}
           toggle={(toggleRef) => (
             <MenuToggle
-              icon={<FilterIcon />}
+              icon={<RhUiFilterIcon />}
               ref={toggleRef}
               aria-label='filterSelectionDropdown'
               id='filterSelectionDropdown'

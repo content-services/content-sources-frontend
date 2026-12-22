@@ -1,20 +1,19 @@
 import { Flex, FlexItem } from '@patternfly/react-core';
 import {
-  BugIcon,
-  EnhancementIcon,
-  PackageIcon,
-  SecurityIcon,
-  UnknownIcon,
-  ReactIcon,
+  RhUiBugIcon,
+  RhUiEnhancementIcon,
+  RhUiPackageIcon,
+  RhUiSecurityIcon,
+  RhUiUnknownIcon,
 } from '@patternfly/react-icons';
 
 import { useMemo } from 'react';
 
-const iconByType: Record<string, typeof ReactIcon> = {
-  bugfix: BugIcon,
-  newpackage: PackageIcon,
-  enhancement: EnhancementIcon,
-  security: SecurityIcon,
+const iconByType: Record<string, typeof RhUiBugIcon> = {
+  bugfix: RhUiBugIcon,
+  newpackage: RhUiPackageIcon,
+  enhancement: RhUiEnhancementIcon,
+  security: RhUiSecurityIcon,
 };
 
 const formatToDisplayName = (type: string) =>
@@ -27,7 +26,7 @@ interface Props {
 }
 
 export default function ErrataTypeCell({ type }: Props) {
-  const Icon = useMemo(() => iconByType[type?.toLowerCase()] ?? UnknownIcon, [type]);
+  const Icon = useMemo(() => iconByType[type?.toLowerCase()] ?? RhUiUnknownIcon, [type]);
 
   return (
     <Flex gap={{ default: 'gapSm' }}>

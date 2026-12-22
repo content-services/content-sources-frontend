@@ -1,9 +1,9 @@
 import {
-  SeverityCriticalIcon,
-  SeverityImportantIcon,
-  SeverityModerateIcon,
-  SeverityMinorIcon,
-  SeverityNoneIcon,
+  RhUiSeverityCriticalFillIcon,
+  RhUiSeverityImportantFillIcon,
+  RhUiSeverityModerateFillIcon,
+  RhUiSeverityMinorFillIcon,
+  RhUiSeverityNoneFillIcon,
 } from '@patternfly/react-icons';
 import {
   t_global_color_severity_critical_100,
@@ -49,15 +49,15 @@ export default function SeverityCell({ severity }: Props) {
     switch (loweredSeverity) {
       case 'minor':
       case 'low':
-        return SeverityMinorIcon;
+        return RhUiSeverityMinorFillIcon;
       case 'moderate':
-        return SeverityModerateIcon;
+        return RhUiSeverityModerateFillIcon;
       case 'important':
-        return SeverityImportantIcon;
+        return RhUiSeverityImportantFillIcon;
       case 'critical':
-        return SeverityCriticalIcon;
+        return RhUiSeverityCriticalFillIcon;
       default:
-        return SeverityNoneIcon;
+        return RhUiSeverityNoneFillIcon;
     }
   }, [loweredSeverity]);
 

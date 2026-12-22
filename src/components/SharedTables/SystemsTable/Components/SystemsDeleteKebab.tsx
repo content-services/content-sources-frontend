@@ -1,5 +1,5 @@
 import { Dropdown, DropdownItem, DropdownList, MenuToggle } from '@patternfly/react-core';
-import { EllipsisVIcon } from '@patternfly/react-icons';
+import { RhUiEllipsisVerticalIcon } from '@patternfly/react-icons';
 import ConditionalTooltip from 'components/ConditionalTooltip/ConditionalTooltip';
 import { useState } from 'react';
 
@@ -28,7 +28,7 @@ const SystemsDeleteKebab = ({ isDisabled, selected, deleteFromSystems }: Props) 
           id='delete-kebab'
           onClick={() => setIsOpen((prev) => !prev)}
           isDisabled={isDisabled}
-          icon={<EllipsisVIcon />}
+          icon={<RhUiEllipsisVerticalIcon />}
           variant='plain'
           aria-label='plain kebab'
         />
